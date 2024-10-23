@@ -1,3 +1,4 @@
+use crate::mem::Memory;
 pub struct Memory {
     data: Vec<u8>,
 }
