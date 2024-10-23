@@ -3,6 +3,8 @@ name = "risc_v_calculator_emulator"
 version = "0.1.0"
 edition = "2018"
 
+[dependencies]
+
 [dev-dependencies]
 criterion = "0.3"
 

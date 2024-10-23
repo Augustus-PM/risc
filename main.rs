@@ -5,6 +5,7 @@ mod bus;
 use cpu::CPU;
 use mem::Memory;
 use bus::Bus;
+use std::io::Write;
 
 fn main() {
     let memory_size = 1024;

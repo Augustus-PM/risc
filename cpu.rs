@@ -104,7 +104,7 @@ impl CPU {
         let funct3 = (instruction >> 12) & 0x7;
         let rs1 = ((instruction >> 15) & 0x1f) as usize;
         let rs2 = ((instruction >> 20) & 0x1f) as usize;
-        let imm = (((instruction >> 7) & 0x1e) | ((instruction >> 25) << 5) | ((instruction & 0x80) << 4) | ((instruction as i32) >> 31) << 12) as u32;
+        let imm = (((instruction >> 7) & 0x1e) | ((instruction >> 25) << 5) | ((instruction & 0x80) << 4) | (((instruction as u32) >> 31) << 12)) as u32;
 
         let addr = self.registers[rs1].wrapping_add(imm) as usize;
         match funct3 {
@@ -128,7 +128,7 @@ impl CPU {
 
     fn execute_jal(&mut self, instruction: u32) {
         let rd = ((instruction >> 7) & 0x1f) as usize;
-        let imm = (((instruction >> 12) & 0xff) | ((instruction >> 20) & 0x1) << 8 | ((instruction >> 21) & 0x3ff) << 9 | ((instruction as i32) >> 31) << 19) as u32;
+        let imm = (((instruction >> 12) & 0xff) | ((instruction >> 20) & 0x1) << 8 | ((instruction >> 21) & 0x3ff) << 9 | (((instruction as u32) >> 31) << 19)) as u32;
         self.registers[rd] = self.pc.wrapping_add(4);
         self.pc = self.pc.wrapping_add(imm);
     }
